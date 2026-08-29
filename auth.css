@@ -1,0 +1,251 @@
+:root {
+  --void: #120827;
+  --violet: #7c3aed;
+  --violet-bright: #9d4dff;
+  --violet-press: #5b21b6;
+  --pink: #ff5fa8;
+  --orange: #ff9142;
+  --cyan: #22d3ee;
+  --glass: rgba(255,255,255,0.07);
+  --glass-border: rgba(255,255,255,0.16);
+  --text-dim: rgba(237,229,255,0.65);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: #f4f0ff;
+  background: var(--void);
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+/* ---------- LEFT: playful animated hero ---------- */
+.auth-visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 56px;
+  background: var(--void);
+}
+
+/* the big moving gradient blob, standing in for Gizmo's hero video */
+.auth-visual::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 30% 25%, var(--pink) 0%, transparent 45%),
+    radial-gradient(circle at 70% 15%, var(--violet-bright) 0%, transparent 50%),
+    radial-gradient(circle at 55% 70%, var(--orange) 0%, transparent 45%),
+    radial-gradient(circle at 15% 75%, var(--cyan) 0%, transparent 40%);
+  filter: blur(60px) saturate(1.3);
+  opacity: 0.8;
+  animation: blobMove 14s ease-in-out infinite;
+}
+
+@keyframes blobMove {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  33%      { transform: translate(4%, -3%) rotate(6deg) scale(1.08); }
+  66%      { transform: translate(-3%, 4%) rotate(-5deg) scale(1.04); }
+}
+
+.stamp-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* floating sticker badges - flame, trophy, star, sparkle */
+.sticker {
+  position: absolute;
+  font-size: 30px;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.35));
+  animation: bob ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, -6deg)); }
+  50%      { transform: translateY(-16px) rotate(calc(var(--tilt, -6deg) * -1)); }
+}
+
+.chip {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  backdrop-filter: blur(6px);
+}
+
+.visual-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 470px;
+}
+
+.visual-copy h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 48px;
+  line-height: 1.05;
+  margin: 0 0 16px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(124,58,237,0.5);
+}
+
+.visual-copy h1 .accent {
+  background: linear-gradient(100deg, var(--pink), var(--orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.visual-copy p {
+  color: var(--text-dim);
+  line-height: 1.65;
+  font-size: 15.5px;
+}
+
+/* ---------- RIGHT: chunky playful form panel ---------- */
+.auth-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(124,58,237,0.28), transparent 45%),
+    var(--void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--glass);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 38px 32px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 30px 70px -20px rgba(124,58,237,0.45);
+}
+
+.auth-card h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 30px;
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.auth-card .sub {
+  color: var(--text-dim);
+  margin: 0 0 26px;
+  font-size: 14px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-card label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(237,229,255,0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  letter-spacing: 0.01em;
+}
+
+.auth-card .optional { font-weight: 400; color: var(--text-dim); }
+
+.auth-card input {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  padding: 13px 16px;
+  border: 1.5px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.auth-card input::placeholder { color: rgba(237,229,255,0.35); }
+
+.auth-card input:focus {
+  border-color: var(--violet-bright);
+  background: rgba(124,58,237,0.12);
+  box-shadow: 0 0 0 4px rgba(157,77,255,0.22);
+}
+
+/* chunky "game button" - flat color + thick bottom edge that compresses on press */
+.btn-primary {
+  margin-top: 8px;
+  padding: 15px 18px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(100deg, var(--violet-bright), var(--pink));
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 0 var(--violet-press), 0 14px 26px -10px rgba(157,77,255,0.6);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover { filter: brightness(1.06); }
+
+.btn-primary:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 0 var(--violet-press), 0 6px 14px -8px rgba(157,77,255,0.6);
+}
+
+.switch-link {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.switch-link a { color: var(--orange); font-weight: 700; text-decoration: none; }
+.switch-link a:hover { text-decoration: underline; }
+
+.alert {
+  background: rgba(232,72,72,0.14);
+  border: 1px solid rgba(232,72,72,0.4);
+  color: #ff9d9d;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+
+.alert p { margin: 2px 0; }
+
+@media (max-width: 860px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-visual { display: none; }
+  .auth-panel { padding: 24px; }
+}
